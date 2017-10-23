@@ -19,6 +19,8 @@ g2gml_mapper.js is composed of the following scripts.
  * client.js
  * gpg_to_pgx.sh
 
+Example:
+
 ```
 node g2gml_to_sparql.js examples/donar_mutation.g2g output/test
 
