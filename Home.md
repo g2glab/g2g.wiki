@@ -1,7 +1,26 @@
-## 対象ユーザーと方針
- * RDF を解釈できる人を対象とするので、SPARQL 風のシンタックスを用いる
- * 可読性が高く、パーサーが入手可能な yaml を使う（turtle ではなく）
+# G2GML
 
-## 仕様
+Semantic **G**raph (RDF) to Property **G**raph Mapping Language
+
+### Project Goals
+ * Specification of **generic property graph (GPG)** data format
+ * Specification of **G2GML** which generates GPG data from RDF data
+ * Prototype of **mapping engine** to interpret G2GML
+
+[[References]]
+
+## GPG
+
+## G2GML
+
+ * G2GML uses **SPARQL-like syntax** since the users of G2GML should understand RDF.
+ * G2GML also uses **yaml syntax** (not turtle) since it is easy readable and its parser is widely available.
+
+## G2GML Engine
+
+ # interpret G2GML and generates SPARQL queries to retrieve data
+ # issues SPARQL queries against SPARQL endpoints and obtain data
+ # shapes the query results and outputs GPG format data
+
  * エッジがないノードも取ってくる
  * ノードのtypeは必須フィールド、それ以外はoptional
