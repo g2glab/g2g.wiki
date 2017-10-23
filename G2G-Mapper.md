@@ -5,7 +5,8 @@
 ## Specification
 
 ```
-$ node g2gml_mapper.js <pgp|neo|pgx> <input_g2g_mapping> <output_file_prefix>
+$ node g2gml_mapper.js <pgp|neo|pgx>
+  <endpoint_url> <input_g2g_mapping> <output_file_prefix>
 ```
 
  * retrieves nodes with no edges.
