@@ -18,9 +18,9 @@ Semantic **G**raph (RDF) to Property **G**raph Mapping Language
 
 ## G2GML Engine
 
- # interpret G2GML and generates SPARQL queries to retrieve data
- # issues SPARQL queries against SPARQL endpoints and obtain data
- # shapes the query results and outputs GPG format data
+ 1. interpret G2GML and generates SPARQL queries to retrieve data
+ 2. issues SPARQL queries against SPARQL endpoints and obtain data
+ 3. shapes the query results and outputs GPG format data
 
  * エッジがないノードも取ってくる
  * ノードのtypeは必須フィールド、それ以外はoptional
