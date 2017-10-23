@@ -1,6 +1,4 @@
-# G2GML
-
-Semantic **G**raph (RDF) to Property **G**raph Mapping Language
+**G2GML**: Semantic **G**raph (RDF) to Property **G**raph Mapping Language
 
 ### Project Goals
  * Specification of **generic property graph (GPG)** data format
