@@ -7,6 +7,8 @@ Semantic **G**raph (RDF) to Property **G**raph Mapping Language
  * Specification of **G2GML** which generates GPG data from RDF data
  * Prototype of **mapping engine** to interpret G2GML
 
+![2017-10-23 12 26 20](https://user-images.githubusercontent.com/4862919/31871240-cd164908-b7ed-11e7-9cc9-17a3476ebf6c.jpg)
+
 [[References]]
 
 ## GPG (Generic Property Graph) Format
