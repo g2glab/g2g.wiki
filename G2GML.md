@@ -5,28 +5,30 @@
 
 ## Example
 
-`donar_mutation.g2g`
+`musician.g2g`
 
 ```
-PREFIX icgc: <http://icgc.link/vocab/>
-PREFIX icgc-class: <http://icgc.link/>
-PREFIX faldo: <http://biohackathon.org/resource/faldo>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prop-ja: <http://ja.dbpedia.org/property/>
+PREFIX schema: <http://schema.org/>
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 
 nodes:
-  donor:
-    type:   S rdf:type icgc-class:Donor
-    label:  S rdfs:label O
-    age:    S icgc:age_at_diagnosis O
-    gender: S icgc:sex O
-  mutation:
-    type:   S rdf:type icgc-class:Mutation
-    label:  S rdfs:label O
-    start_position:
-      S faldo:region ?r . ?r faldo:begin ?b . ?b faldo:position O
+  musician:
+    match:      S rdf:type foaf:Person , dbpedia-owl:MusicalArtist
+    label:      S rdfs:label O . FILTER(lang(O) = "ja")
+    born:       S prop-ja:born O
+    hometown:   S dbpedia-owl:hometown O
+    pageLength: S dbpedia-owl:wikiPageLength O
 
 edges:
-  has_mutation (donor, mutation):
-    ?det icgc:donor ?donor . ?det icgc:mutation ?mutation
-  affects (mutation, effect):
-    ?mutation ^icgc:mutation ?effect . ?effect icgc:gene_affected ?gene
+  same_group(musician, musician):
+    match:      ?group rdf:type schema:MusicGroup ; dbpedia-owl:bandMember SN . ?group dbpedia-owl:bandMember DN . FILTER(SN != DN)
+    label:      ?group rdfs:label O . FILTER(lang(O) = "ja")
+    hometown:   ?group dbpedia-owl:hometown O
+    pageLength: ?group dbpedia-owl:wikiPageLength O
+
+  influenced(musician, musician):
+    match:      SN dbpedia-owl:influenced DN
 ```
