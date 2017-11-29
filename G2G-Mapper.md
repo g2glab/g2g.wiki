@@ -2,33 +2,35 @@
  2. issues SPARQL queries against SPARQL endpoints and obtain data
  3. shapes the query results and outputs GPG format data
  4. (optional) translate GPG data into specific formats for graph databases
-## Specification
+## Usage
 
 ```
 $ node g2gml_mapper.js <pgp|neo|pgx>
-  <endpoint_url> <input_g2g_mapping> <output_file_prefix>
+    <endpoint_url> <input_g2g_mapping> <output_file_prefix>
 ```
 
- * retrieves nodes with no edges.
- * For nodes, **type** field is required, and other fields are optional.
+## Example
+
+```
+$ node g2gml_mapper.js pgx 
+    http://dbpedia.org/sparql examples/musician.g2g musician
+```
 
 ## Internal
 
-g2gml_mapper.js is composed of the following scripts.
-
- * g2gml_to_sparql.js
- * client.js
- * gpg_to_pgx.sh
+g2gml_mapper.js uses the following scripts. 
+ * g2g_to_gpg.js (also externally available)
+  * g2g_to_sparql.js
+  * sparql_client.js
+  * tsv_to_gpg.js
+ * gpg_to_pgx.js (also externally available)
 
 Example:
 
 ```
-node g2gml_to_sparql.js examples/donar_mutation.g2g output/test
+node g2g_to_gpg.js examples/musicians.g2g http://dbpedia.org/sparql musician.gpg 
 
-node client.js output/test_nodes.sql output/nodes.tsv
-node client.js output/test_edges.sql output/edges.tsv
-
-sh gpg_to_pgx.sh icgc
+node gpg2pgx.js musician.gpg musician
 ```
 
 
