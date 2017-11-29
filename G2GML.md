@@ -24,7 +24,8 @@ nodes:
 
 edges:
   same_group(musician, musician):
-    match:      ?group rdf:type schema:MusicGroup ; dbpedia-owl:bandMember SN . ?group dbpedia-owl:bandMember DN . FILTER(SN != DN)
+    match:      ?group rdf:type schema:MusicGroup ; dbpedia-owl:bandMember SN .
+                ?group dbpedia-owl:bandMember DN . FILTER(SN != DN)
     label:      ?group rdfs:label O . FILTER(lang(O) = "ja")
     hometown:   ?group dbpedia-owl:hometown O
     pageLength: ?group dbpedia-owl:wikiPageLength O
