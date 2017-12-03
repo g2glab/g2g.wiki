@@ -1,0 +1,19 @@
+
+
+## Musicians
+
+    G = session.readGraphWithProperties("output/musician.json")
+
+あるミュージシャンのコラボレーター
+
+    G.queryPgql(" \
+      SELECT n.label, r.label, r.hometown, m.label WHERE (n)-[r]->(m), n.label='リンジー・バッキンガム' \
+    ").print(10)
+
+コラボレーターのコラボレーターが取得できるケース
+
+    G.queryPgql(" \
+      SELECT n1.label, e1.label, n2.label, e2.label, n3.label \
+      WHERE (n1)-[e1]->(n2)-[e2]->(n3), n1!=n3, e1.label!=e2.label, \
+      n1.label!='', e1.label!='', n2.label!='', e2.label!='', n3.label!=''\
+    ").getResults()
