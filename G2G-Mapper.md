@@ -14,14 +14,14 @@ $ node g2gml_mapper.js <pgp|neo|pgx>
 Create a PGP file.
 
     $ node g2gml_mapper.js pgp 
-      http://dbpedia.org/sparql examples/musician.g2g musician
+      http://dbpedia.org/sparql examples/musician.g2g output/musician
 
 ### Neo4j
 
 Create Neo4j style nodes/edges files.
 
     $ node g2gml_mapper.js neo \
-      http://dbpedia.org/sparql examples/musician.g2g musician
+      http://dbpedia.org/sparql examples/musician.g2g output/musician
 
 Remove an existing Neo4j database files.
 
@@ -31,11 +31,23 @@ Import data from nodes/edges files.
 
     $ $NEO4J_DIR/bin/neo4j-import \
       --into $NEO4J_DIR/data/databases/graph.db \
-      --nodes musician.neo.nodes --relationships musician.neo.edges
+      --nodes output/musician.neo.nodes --relationships output/musician.neo.edges
 
 Start Neo4j console and access its browser ( http://localhost:7474/browser/ ).
 
     $ $NEO4J_DIR/bin/neo4j console
+
+### PGX
+
+Create PGX style nodes/edges files.
+
+    $ node g2gml_mapper.js pgx \
+      http://dbpedia.org/sparql examples/musician.g2g output/musician
+
+Run PGX console and load the data.
+
+    $ $PGX_DIR/bin/pgx
+    pgx> G = session.readGraphWithProperties("output/musician.pgx.json")
 
 ## Internal
 
