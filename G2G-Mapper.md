@@ -16,7 +16,7 @@ Create a PGP file.
     $ node g2gml_mapper.js pgp 
       http://dbpedia.org/sparql examples/musician.g2g musician
 
-### Using Neo4j
+### Neo4j
 
 Create Neo4j style nodes/edges files.
 
@@ -29,9 +29,13 @@ Remove an existing Neo4j database files.
 
 Import data from nodes/edges files.
 
-    $ $NEO4J_ROOT/bin/neo4j-import \
-      --into $NEO4J_ROOT/data/databases/graph.db \
+    $ $NEO4J_DIR/bin/neo4j-import \
+      --into $NEO4J_DIR/data/databases/graph.db \
       --nodes musician.neo.nodes --relationships musician.neo.edges
+
+Start Neo4j console and access its browser ( http://localhost:7474/browser/ ).
+
+    $ $NEO4J_DIR/bin/neo4j console
 
 ## Internal
 
