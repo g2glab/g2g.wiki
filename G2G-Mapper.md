@@ -11,12 +11,14 @@ $ node g2gml_mapper.js <pgp|neo|pgx>
 
 ## Example
 
-```
-$ node g2gml_mapper.js pgx 
-    http://dbpedia.org/sparql examples/musician.g2g musician
-```
+Create a PGP file.
 
-## Using Neo4j
+    $ node g2gml_mapper.js pgp 
+      http://dbpedia.org/sparql examples/musician.g2g musician
+
+### Using Neo4j
+
+Create Neo4j style nodes/edges files.
 
     $ node g2gml_mapper.js neo \
       http://dbpedia.org/sparql examples/musician.g2g musician
