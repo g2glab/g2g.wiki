@@ -13,14 +13,14 @@
 Create a PGP file.
 
     $ node g2gml_mapper.js pgp \
-      http://dbpedia.org/sparql examples/musician.g2g output/musician
+      http://ja.dbpedia.org/sparql examples/musician.g2g output/musician
 
 ### Neo4j
 
 Create Neo4j style nodes/edges files.
 
     $ node g2gml_mapper.js neo \
-      http://dbpedia.org/sparql examples/musician.g2g output/musician
+      http://ja.dbpedia.org/sparql examples/musician.g2g output/musician
 
 Remove an existing Neo4j database files.
 
@@ -41,7 +41,7 @@ Start Neo4j console and access its browser ( http://localhost:7474/browser/ ).
 Create PGX style nodes/edges files.
 
     $ node g2gml_mapper.js pgx \
-      http://dbpedia.org/sparql examples/musician.g2g output/musician
+      http://ja.dbpedia.org/sparql examples/musician.g2g output/musician
 
 Run PGX console and load the data.
 
