@@ -2,18 +2,17 @@
  2. issues SPARQL queries against SPARQL endpoints and obtain data
  3. shapes the query results and outputs GPG format data
  4. (optional) translate GPG data into specific formats for graph databases
+
 ## Usage
 
-```
-$ node g2gml_mapper.js <pgp|neo|pgx>
-    <endpoint_url> <input_g2g_mapping> <output_file_prefix>
-```
+    $ node g2gml_mapper.js <pgp|neo|pgx>
+      <endpoint_url> <input_g2g_mapping> <output_file_prefix>
 
 ## Example
 
 Create a PGP file.
 
-    $ node g2gml_mapper.js pgp 
+    $ node g2gml_mapper.js pgp \
       http://dbpedia.org/sparql examples/musician.g2g output/musician
 
 ### Neo4j
