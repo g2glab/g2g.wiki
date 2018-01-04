@@ -16,6 +16,21 @@ $ node g2gml_mapper.js pgx
     http://dbpedia.org/sparql examples/musician.g2g musician
 ```
 
+## Using Neo4j
+
+    $ node g2gml_mapper.js neo \
+      http://dbpedia.org/sparql examples/musician.g2g musician
+
+Remove an existing Neo4j database files.
+
+    $ rm -r ~/work/neo4j-community-3.3.1/data/databases/graph.db
+
+Import data from nodes/edges files.
+
+    $ $NEO4J_ROOT/bin/neo4j-import \
+      --into $NEO4J_ROOT/data/databases/graph.db \
+      --nodes musician.neo.nodes --relationships musician.neo.edges
+
 ## Internal
 
 g2gml_mapper.js uses the following scripts. 
