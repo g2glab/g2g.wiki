@@ -1,4 +1,4 @@
-[[Home]] >
+[[Home]] >>
 
  1. interpret G2GML and generates SPARQL queries to retrieve data
  2. issues SPARQL queries against SPARQL endpoints and obtain data
