@@ -2,26 +2,26 @@
 
  1. interpret G2GML and generates SPARQL queries to retrieve data
  2. issues SPARQL queries against SPARQL endpoints and obtain data
- 3. shapes the query results and outputs GPG format data
- 4. (optional) translate GPG data into specific formats for graph databases
+ 3. shapes the query results and outputs General PG format data
+ 4. (optional) translate General PG data into specific formats for graph databases
 
 ## Usage
 
-    $ node g2gml_mapper.js <pgp|neo|pgx>
+    $ node g2g.js <pg|neo|pgx>
       <endpoint_url> <input_g2g_mapping> <output_file_prefix>
 
 ## Example
 
-Create a PGP file.
+Create a General PG file.
 
-    $ node g2gml_mapper.js pgp \
+    $ node g2g.js pg \
       http://ja.dbpedia.org/sparql examples/musician.g2g output/musician
 
 ### Neo4j
 
 Create Neo4j style nodes/edges files.
 
-    $ node g2gml_mapper.js neo \
+    $ node g2g.js neo \
       http://ja.dbpedia.org/sparql examples/musician.g2g output/musician
 
 Remove an existing Neo4j database files.
@@ -42,31 +42,11 @@ Start Neo4j console and access its browser ( http://localhost:7474/browser/ ).
 
 Create PGX style nodes/edges files.
 
-    $ node g2gml_mapper.js pgx \
+    $ node g2g.js pgx \
       http://ja.dbpedia.org/sparql examples/musician.g2g output/musician
 
 Run PGX console and load the data.
 
     $ $PGX_DIR/bin/pgx
     pgx> G = session.readGraphWithProperties("output/musician.pgx.json")
-
-## Internal
-
-g2gml_mapper.js uses the following scripts. 
- * g2g_to_gpg.js (also externally available)
-  * g2g_to_sparql.js
-  * sparql_client.js
-  * tsv_to_gpg.js
- * gpg_to_pgx.js (also externally available)
-
-Example:
-
-```
-node g2g_to_gpg.js examples/musicians.g2g http://dbpedia.org/sparql musician.gpg 
-
-node gpg2pgx.js musician.gpg musician
-```
-
-
-
 
