@@ -1,4 +1,4 @@
-# Execute All Tests
+## Execute All Tests
 
     $ ./full_test.sh
 
