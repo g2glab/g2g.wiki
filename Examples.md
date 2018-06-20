@@ -20,3 +20,9 @@
       WHERE (n1)-[e1]->(n2)-[e2]->(n3), n1!=n3, e1.label!=e2.label, \
       n1.label!='', e1.label!='', n2.label!='', e2.label!='', n3.label!=''\
     ").getResults()
+
+## Graphviz
+g2g.jsでdotファイルを出力してからgraphviz(dot)コマンドでpng化
+
+    $ node g2g.js dot examples/people.g2g examples/ttl/people.ttl 
+    $ dot -Tpng < output/people/people.dot > people.png
