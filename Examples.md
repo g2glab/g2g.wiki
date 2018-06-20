@@ -1,4 +1,7 @@
 
+## People
+
+    $ node g2g.js pg examples/people.g2g examples/ttl/people.ttl
 
 ## Musicians
 
