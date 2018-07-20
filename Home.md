@@ -5,7 +5,7 @@
  * Specification of **[[G2GML]]** which generates GPG data from RDF data
  * Prototype of **[[mapping engine|G2G Mapper]]** to interpret G2GML
 
-## Usefule Pages
+## Useful Pages
 
  * [[Examples]]
  * [[Test]]
