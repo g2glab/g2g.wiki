@@ -1,7 +1,5 @@
 ## Syntax
-
- * G2GML uses **SPARQL-like syntax** since the users of G2GML should understand RDF.
- * G2GML also uses **yaml syntax** (not turtle) since it is easy readable and its parser is widely available.
+ * G2GML uses
 
 ## Example
 
@@ -13,12 +11,12 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX prop-ja: <http://ja.dbpedia.org/property/>
 PREFIX schema: <http://schema.org/>
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
 # Node mappings
-(mus:Musician {label:nam, born:dat, hometown:twn, pageLength:len})
+(mus:Musician {vis_label:nam, born:dat, hometown:twn, pageLength:len})
     ?mus rdf:type foaf:Person, dbpedia-owl:MusicalArtist .
     ?mus rdfs:label ?nam .
-    FILTER regex(str(?nam), "^A.*") .
     FILTER(lang(?nam) = "ja") .
     OPTIONAL { ?mus prop-ja:born ?dat }
     OPTIONAL { ?mus dbpedia-owl:hometown / rdfs:label ?twn }
