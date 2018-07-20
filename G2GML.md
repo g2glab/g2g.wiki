@@ -1,8 +1,7 @@
 ## Syntax
- * G2GML defines mapping from semantic graphs to property graphs.
+* G2GML defines mapping from semantic graphs to property graphs.
   * The mapping is described as a set of pairs of semantic graph patterns and property graph patterns.
-  * The semantic graph patterns are written in the format used in WHERE clauses of SPARQL.
-  * The property graph patterns are written in the format used in WHERE clauses of Cypher.
+  * The semantic graph patterns are written in the format used in WHERE clauses of SPARQL, while the property graph patterns are written as Cypher patterns.
 ## Example
 
 `musician.g2g`
